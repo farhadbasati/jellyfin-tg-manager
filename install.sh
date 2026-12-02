@@ -205,10 +205,10 @@ echo "================================================================"
 jellyfin -qrcode
 jellyfin -help "$CLI_LANG"
 
-# Ensure /usr/local/bin takes precedence over /usr/bin/jellyfin, create jftg alias, and enable service on boot
-ln -sf /usr/local/bin/jellyfin /usr/local/bin/jftg
+export PATH="/usr/local/bin:$PATH"
+[ -f /usr/local/bin/jellyfin ] && chmod +x /usr/local/bin/jellyfin && ln -sf /usr/local/bin/jellyfin /usr/local/bin/jftg
 grep -q '/usr/local/bin' /root/.bashrc || echo 'export PATH="/usr/local/bin:$PATH"' >> /root/.bashrc
-grep -q '/usr/local/bin' /etc/profile || echo 'export PATH="/usr/local/bin:$PATH"' >> /etc/profile
+hash -r
 
 # Ensure default API_ID/API_HASH fallback in bot script without requiring user input
 if [ -f /usr/local/bin/jellyfin-tg-bot.py ]; then
@@ -236,3 +236,7 @@ fi
 
 systemctl daemon-reload 2>/dev/null || true
 systemctl enable jellyfin-tg-bot.service 2>/dev/null || true
+export PATH="/usr/local/bin:$PATH"
+[ -f /usr/local/bin/jellyfin ] && chmod +x /usr/local/bin/jellyfin && ln -sf /usr/local/bin/jellyfin /usr/local/bin/jftg
+grep -q '/usr/local/bin' /root/.bashrc || echo 'export PATH="/usr/local/bin:$PATH"' >> /root/.bashrc
+hash -r
