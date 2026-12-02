@@ -31,20 +31,19 @@
 
 1. **Prerequisites:** Debian 11/12 or Ubuntu 22.04/24.04 (`root` access), running Jellyfin server (`http://127.0.0.1:8096`), and media root directory (default `/mnt/media`).
 2. **Telegram `BOT_TOKEN`:** Message **[@BotFather](https://t.me/BotFather)**, send `/newbot`, and copy the HTTP API token.
-3. **Telegram `API_ID` & `API_HASH`:** Log in to **https://my.telegram.org** → **API development tools**, create an app, and copy `App api_id` and `App api_hash`.
-4. **Numeric User ID (`ALLOWED_USER_ID`):** Message **[@userinfobot](https://t.me/userinfobot)** or **[@RawDataBot](https://t.me/RawDataBot)** to get your numeric ID (Main Admin).
-5. **Jellyfin API Key (`JF_TOKEN`):** Open Jellyfin web dashboard → **Dashboard** → **Advanced** → **API Keys**, click **`+`**, and copy the key.
+3. **Numeric User ID (`ALLOWED_USER_ID`):** Message **[@userinfobot](https://t.me/userinfobot)** or **[@RawDataBot](https://t.me/RawDataBot)** to get your numeric ID (Main Admin).
+4. **Jellyfin API Key (`JF_TOKEN`):** Open Jellyfin web dashboard → **Dashboard** → **Advanced** → **API Keys**, click **`+`**, and copy the key.
 
 ### 🚀 Installation
 
 **Option A — One-Line Quick Install:**
 ```bash
-bash <(curl -fsSL [https://raw.githubusercontent.com/farhadbasati/jellyfin-tg-manager/main/install.sh](https://raw.githubusercontent.com/farhadbasati/jellyfin-tg-manager/main/install.sh))
+bash <(curl -fsSL https://raw.githubusercontent.com/farhadbasati/jellyfin-tg-manager/main/install.sh)
 ```
 
 **Option B — Manual Download & Run:**
 ```bash
-wget [https://raw.githubusercontent.com/farhadbasati/jellyfin-tg-manager/main/install.sh](https://raw.githubusercontent.com/farhadbasati/jellyfin-tg-manager/main/install.sh)
+wget https://raw.githubusercontent.com/farhadbasati/jellyfin-tg-manager/main/install.sh
 chmod +x install.sh && bash install.sh
 ```
 
@@ -111,20 +110,19 @@ systemctl is-active jellyfin-tg-bot.service     # Check if active
 
 1. **پیش‌نیازها:** Debian 11/12 یا Ubuntu 22.04/24.04 با دسترسی `root`، سرور نصب‌شده Jellyfin (`http://127.0.0.1:8096`) و پوشه مدیا (پیش‌فرض `/mnt/media`).
 2. **`BOT_TOKEN`:** ساخت ربات در **[@BotFather](https://t.me/BotFather)** (`/newbot`) و کپی کردن توکن.
-3. **`API_ID` و `API_HASH`:** ورود به **[https://my.telegram.org](https://my.telegram.org)** ← **API development tools** و ساخت اپلیکیشن.
-4. **`ALLOWED_USER_ID`:** دریافت آیدی عددی خود از **[@userinfobot](https://t.me/userinfobot)** یا **[@RawDataBot](https://t.me/RawDataBot)** (ادمین اصلی).
-5. **`JF_TOKEN`:** در پنل وب جلی‌فین ← **Dashboard** ← **Advanced** ← **API Keys** یک کلید جدید بسازید.
+3. **`ALLOWED_USER_ID`:** دریافت آیدی عددی خود از **[@userinfobot](https://t.me/userinfobot)** یا **[@RawDataBot](https://t.me/RawDataBot)** (ادمین اصلی).
+4. **`JF_TOKEN`:** در پنل وب جلی‌فین ← **Dashboard** ← **Advanced** ← **API Keys** یک کلید جدید بسازید.
 
 ### 🚀 نصب روی سرور
 
 **روش اول — نصب سریع تک‌خطی:**
 ```bash
-bash <(curl -fsSL [https://raw.githubusercontent.com/farhadbasati/jellyfin-tg-manager/main/install.sh](https://raw.githubusercontent.com/farhadbasati/jellyfin-tg-manager/main/install.sh))
+bash <(curl -fsSL https://raw.githubusercontent.com/farhadbasati/jellyfin-tg-manager/main/install.sh)
 ```
 
 **روش دوم — دانلود و اجرای دستی:**
 ```bash
-wget [https://raw.githubusercontent.com/farhadbasati/jellyfin-tg-manager/main/install.sh](https://raw.githubusercontent.com/farhadbasati/jellyfin-tg-manager/main/install.sh)
+wget https://raw.githubusercontent.com/farhadbasati/jellyfin-tg-manager/main/install.sh
 chmod +x install.sh && bash install.sh
 ```
 
