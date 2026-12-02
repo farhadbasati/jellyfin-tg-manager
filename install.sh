@@ -64,8 +64,6 @@ if [ "$IN_LANG" = "2" ] || [ "$IN_LANG" = "fa" ]; then
   CLI_LANG="fa"
   echo "=== نصب به زبان فارسی ادامه می‌یابد ==="
   read -rp "1. توکن ربات تلگرام (BOT_TOKEN): " IN_BOT_TOKEN < /dev/tty
-  read -rp "2. مقدار API_ID تلگرام (عدد): " IN_API_ID < /dev/tty
-  read -rp "3. مقدار API_HASH تلگرام: " IN_API_HASH < /dev/tty
   read -rp "4. آیدی عددی ادمین در تلگرام (ALLOWED_USER_ID): " IN_USER_ID < /dev/tty
   read -rp "5. آدرس سرور جلی‌فین [پیش‌فرض: http://127.0.0.1:8096]: " IN_JF_URL < /dev/tty
   IN_JF_URL="${IN_JF_URL:-http://127.0.0.1:8096}"
@@ -78,17 +76,15 @@ if [ "$IN_LANG" = "2" ] || [ "$IN_LANG" = "fa" ]; then
 else
   CLI_LANG="en"
   read -rp "1. Telegram Bot Token (BOT_TOKEN): " IN_BOT_TOKEN < /dev/tty
-  read -rp "2. Telegram API_ID (number): " IN_API_ID < /dev/tty
-  read -rp "3. Telegram API_HASH: " IN_API_HASH < /dev/tty
-  read -rp "4. Admin Telegram Numeric ID (ALLOWED_USER_ID): " IN_USER_ID < /dev/tty
-  read -rp "5. Jellyfin Server URL [default: http://127.0.0.1:8096]: " IN_JF_URL < /dev/tty
+  read -rp "2. Admin Telegram Numeric ID (ALLOWED_USER_ID): " IN_USER_ID < /dev/tty
+  read -rp "3. Jellyfin Server URL [default: http://127.0.0.1:8096]: " IN_JF_URL < /dev/tty
   IN_JF_URL="${IN_JF_URL:-http://127.0.0.1:8096}"
-  read -rp "6. Jellyfin API Token (JF_TOKEN): " IN_JF_TOKEN < /dev/tty
-  read -rp "7. Media Root Path [default: /mnt/media]: " IN_MEDIA_ROOT < /dev/tty
+  read -rp "4. Jellyfin API Token (JF_TOKEN): " IN_JF_TOKEN < /dev/tty
+  read -rp "5. Media Root Path [default: /mnt/media]: " IN_MEDIA_ROOT < /dev/tty
   IN_MEDIA_ROOT="${IN_MEDIA_ROOT:-/mnt/media}"
-  read -rp "8. Session Auto-Lock Idle Timeout in minutes [default: 5]: " IN_TIMEOUT_MIN < /dev/tty
+  read -rp "6. Session Auto-Lock Idle Timeout in minutes [default: 5]: " IN_TIMEOUT_MIN < /dev/tty
   IN_TIMEOUT_MIN="${IN_TIMEOUT_MIN:-5}"
-  read -rp "9. Enable Night Download prompt button? (y/N): " IN_NIGHT_YN < /dev/tty
+  read -rp "7. Enable Night Download prompt button? (y/N): " IN_NIGHT_YN < /dev/tty
 fi
 
 IN_TIMEOUT_SEC=$((IN_TIMEOUT_MIN * 60))
@@ -105,7 +101,6 @@ else
   IN_NIGHT_END="07:00"
 fi
 
-if [ -z "$IN_BOT_TOKEN" ] || [ -z "$IN_API_ID" ] || [ -z "$IN_API_HASH" ] || [ -z "$IN_USER_ID" ]; then
   echo "[ERR] Required Telegram credentials cannot be empty."
   exit 1
 fi
@@ -138,8 +133,6 @@ echo "$TOTP_SEC" > /var/lib/jellyfin-tg-totp.secret
 chmod 600 /var/lib/jellyfin-tg-totp.secret
 
 cat << ENVEOF > /etc/jellyfin-tg-bot.env
-API_ID="$IN_API_ID"
-API_HASH="$IN_API_HASH"
 BOT_TOKEN="$IN_BOT_TOKEN"
 ALLOWED_USER_ID="$IN_USER_ID"
 JF_URL="$IN_JF_URL"
