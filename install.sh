@@ -94,15 +94,17 @@ if ! command -v jellyfin >/dev/null 2>&1 && [ ! -x /usr/bin/jellyfin ]; then
   read -rp "10. Jellyfin is not installed on this host. Install official Jellyfin now? (y/N): " IN_INSTALL_JF < /dev/tty
   if [[ "$IN_INSTALL_JF" =~ ^[Yy]$ ]]; then
     echo "[*] Installing Jellyfin Media Server..."
-    apt-get update -qq && apt-get install -y -qq curl gnupg
+    apt-get update && echo "[*] Downloading and installing packages (this may take a few minutes, please wait)..."
+apt-get install -y curl gnupg
     curl -fsSL https://repo.jellyfin.org/install-debuntu.sh | bash
   fi
 fi
 
 echo "[*] Installing system dependencies (Python, FFmpeg, Qrencode, Smartmontools)..."
 export DEBIAN_FRONTEND=noninteractive
-apt-get update -qq
-apt-get install -y -qq python3 python3-pip python3-venv ffmpeg smartmontools lm-sensors qrencode curl cron
+apt-get update
+echo "[*] Downloading and installing packages (this may take a few minutes, please wait)..."
+apt-get install -y python3 python3-pip python3-venv ffmpeg smartmontools lm-sensors qrencode curl cron
 
 echo "drivetemp" > /etc/modules-load.d/drivetemp.conf
 modprobe drivetemp 2>/dev/null || true
@@ -202,3 +204,10 @@ echo "[OK] Installation complete! Service status: $(systemctl is-active jellyfin
 echo "================================================================"
 jellyfin -qrcode
 jellyfin -help "$CLI_LANG"
+
+# Ensure /usr/local/bin takes precedence over /usr/bin/jellyfin, create jftg alias, and enable service on boot
+ln -sf /usr/local/bin/jellyfin /usr/local/bin/jftg
+grep -q '/usr/local/bin' /root/.bashrc || echo 'export PATH="/usr/local/bin:$PATH"' >> /root/.bashrc
+grep -q '/usr/local/bin' /etc/profile || echo 'export PATH="/usr/local/bin:$PATH"' >> /etc/profile
+systemctl daemon-reload 2>/dev/null || true
+systemctl enable jellyfin-tg-bot.service 2>/dev/null || true
