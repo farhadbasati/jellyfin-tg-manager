@@ -89,21 +89,7 @@ fi
 
 IN_TIMEOUT_SEC=$((IN_TIMEOUT_MIN * 60))
 
-if [[ "$IN_NIGHT_YN" =~ ^[Yy]$ ]]; then
-  IN_NIGHT_EN="1"
-  read -rp "   Night start time [default: 02:00]: " IN_NIGHT_START < /dev/tty
-  read -rp "   Night end time   [default: 07:00]: " IN_NIGHT_END < /dev/tty
-  IN_NIGHT_START="${IN_NIGHT_START:-02:00}"
-  IN_NIGHT_END="${IN_NIGHT_END:-07:00}"
-else
-  IN_NIGHT_EN="0"
-  IN_NIGHT_START="02:00"
-  IN_NIGHT_END="07:00"
-fi
-
-  echo "[ERR] Required Telegram credentials cannot be empty."
-  exit 1
-fi
+if [[ -z "$BOT_TOKEN" || -z "$ALLOWED_USER_ID" ]]; then echo "[ERR] BOT_TOKEN and ALLOWED_USER_ID cannot be empty."; exit 1; fi
 
 if ! command -v jellyfin >/dev/null 2>&1 && [ ! -x /usr/bin/jellyfin ]; then
   read -rp "10. Jellyfin is not installed on this host. Install official Jellyfin now? (y/N): " IN_INSTALL_JF < /dev/tty
