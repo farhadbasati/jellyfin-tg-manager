@@ -89,7 +89,7 @@ fi
 
 IN_TIMEOUT_SEC=$((IN_TIMEOUT_MIN * 60))
 
-if [[ -z "$BOT_TOKEN" || -z "$ALLOWED_USER_ID" ]]; then echo "[ERR] BOT_TOKEN and ALLOWED_USER_ID cannot be empty."; exit 1; fi
+if [[ -z "${BOT_TOKEN// /}" || -z "${ALLOWED_USER_ID// /}" ]]; then echo "[ERR] BOT_TOKEN and ALLOWED_USER_ID cannot be empty."; exit 1; fi
 
 if ! command -v jellyfin >/dev/null 2>&1 && [ ! -x /usr/bin/jellyfin ]; then
   read -rp "10. Jellyfin is not installed on this host. Install official Jellyfin now? (y/N): " IN_INSTALL_JF < /dev/tty
