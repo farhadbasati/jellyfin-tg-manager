@@ -89,6 +89,16 @@ fi
 
 IN_TIMEOUT_SEC=$((IN_TIMEOUT_MIN * 60))
 
+if [ -z "${IN_BOT_TOKEN:-}" ] || [ -z "${IN_USER_ID:-}" ]; then
+  echo "[ERR] BOT_TOKEN and ALLOWED_USER_ID are required."
+  exit 1
+fi
+
+if ! [[ "${IN_USER_ID:-}" =~ ^[0-9]+$ ]]; then
+  echo "[ERR] ALLOWED_USER_ID must be a numeric Telegram ID."
+  exit 1
+fi
+
 if [[ "${IN_NIGHT_YN:-}" =~ ^[Yy]$ ]]; then
   IN_NIGHT_EN="1"
   read -rp "   Night start time [default: 02:00]: " IN_NIGHT_START < /dev/tty
