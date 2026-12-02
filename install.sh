@@ -205,37 +205,28 @@ echo "================================================================"
 jellyfin -qrcode
 jellyfin -help "$CLI_LANG"
 
-export PATH="/usr/local/bin:$PATH"
-[ -f /usr/local/bin/jellyfin ] && chmod +x /usr/local/bin/jellyfin && ln -sf /usr/local/bin/jellyfin /usr/local/bin/jftg
-grep -q '/usr/local/bin' /root/.bashrc || echo 'export PATH="/usr/local/bin:$PATH"' >> /root/.bashrc
-hash -r
+# Ensure base media directories exist under MEDIA_ROOT
+MEDIA_DIR_VAL="/mnt/media"
+if [ -f /etc/jellyfin-tg-bot.env ]; then
+ENV_MEDIA="$(grep -E '^MEDIA_ROOT=' /etc/jellyfin-tg-bot.env | tail -n 1 | cut -d'=' -f2- | tr -d '"'\'' ')"
+[ -n "$ENV_MEDIA" ] && MEDIA_DIR_VAL="$ENV_MEDIA"
+fi
+mkdir -p "$MEDIA_DIR_VAL/Movies" "$MEDIA_DIR_VAL/Shows"
+chmod -R 777 "$MEDIA_DIR_VAL" 2>/dev/null || true
 
-# Ensure default API_ID/API_HASH fallback in bot script without requiring user input
-if [ -f /usr/local/bin/jellyfin-tg-bot.py ]; then
-python3 - << 'BOTFIX'
-p = "/usr/local/bin/jellyfin-tg-bot.py"
-s = open(p, encoding="utf-8").read()
-s = s.replace('int(os.environ["API_ID"])', 'int(os.environ.get("API_ID") or 0)')
-s = s.replace('os.environ["API_HASH"]', 'os.environ.get("API_HASH") or ""')
-bad = 'client = TelegramClient("/var/lib/jellyfin-tg-bot", API_ID, API_HASH, use_ipv6=False) if (API_ID and API_HASH) else None'
-good = 'client = TelegramClient("/var/lib/jellyfin-tg-bot", API_ID, API_HASH, use_ipv6=False)'
-s = s.replace(bad, good)
-lines = s.splitlines()
-out = []
-for line in lines:
-if 'client = TelegramClient("/var/lib/jellyfin-tg-bot", API_ID, API_HASH, use_ipv6=False)' in line and '_api_id = API_ID or 6' not in s:
-    indent = line[:len(line) - len(line.lstrip())]
-    out.append(f'{indent}_api_id = API_ID or 6')
-    out.append(f'{indent}_api_hash = API_HASH or "eb06d4abfb49dc3eeb1aeb98ae0f581e"')
-    out.append(f'{indent}client = TelegramClient("/var/lib/jellyfin-tg-bot", _api_id, _api_hash, use_ipv6=False)')
-else:
-    out.append(line)
-open(p, "w", encoding="utf-8").write("\n".join(out) + "\n")
-BOTFIX
+# Ensure any custom library folder referenced under /etc/jellyfin exists if missing
+if [ -d /etc/jellyfin ]; then
+grep -rhoE '/[A-Za-z0-9_./-]+' /etc/jellyfin 2>/dev/null | sort -u | while read -r d; do
+case "$d" in
+  /etc/*|/var/lib/jellyfin*|/var/cache/jellyfin*|/usr/*|/bin/*|/sbin/*|/lib/*|/dev/*|/proc/*|/sys/*|/tmp/*) continue ;;
+esac
+if [[ "$d" == /*/* ]] && [[ "$d" != *.* ]]; then
+  mkdir -p "$d" 2>/dev/null || true
+  chmod -R 777 "$d" 2>/dev/null || true
+fi
+done
 fi
 
-systemctl daemon-reload 2>/dev/null || true
-systemctl enable jellyfin-tg-bot.service 2>/dev/null || true
 export PATH="/usr/local/bin:$PATH"
 [ -f /usr/local/bin/jellyfin ] && chmod +x /usr/local/bin/jellyfin && ln -sf /usr/local/bin/jellyfin /usr/local/bin/jftg
 grep -q '/usr/local/bin' /root/.bashrc || echo 'export PATH="/usr/local/bin:$PATH"' >> /root/.bashrc
