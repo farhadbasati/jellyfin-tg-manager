@@ -79,7 +79,7 @@ else
   read -rp "2. Admin Telegram Numeric ID (ALLOWED_USER_ID): " IN_USER_ID < /dev/tty
   read -rp "3. Jellyfin Server URL [default: http://127.0.0.1:8096]: " IN_JF_URL < /dev/tty
   IN_JF_URL="${IN_JF_URL:-http://127.0.0.1:8096}"
-  read -rp "4. Jellyfin API Token (JF_TOKEN): " IN_JF_TOKEN < /dev/tty
+  read -rp "4. Jellyfin API Token (JF_TOKEN - optional, press Enter to skip): " IN_JF_TOKEN < /dev/tty
   read -rp "5. Media Root Path [default: /mnt/media]: " IN_MEDIA_ROOT < /dev/tty
   IN_MEDIA_ROOT="${IN_MEDIA_ROOT:-/mnt/media}"
   read -rp "6. Session Auto-Lock Idle Timeout in minutes [default: 5]: " IN_TIMEOUT_MIN < /dev/tty
